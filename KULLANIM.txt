@@ -1,0 +1,16 @@
+ZEGAN VISION 3.0.0 — BAĞIMSIZ UYGULAMA
+
+macOS: Derlenmiş DMG dosyasını açın, Zegan Vision uygulamasını Applications
+klasörüne sürükleyin. Harici Python veya VLC kurulumu gerekmez.
+Apple Silicon ve Intel için ayrı DMG üretilecektir.
+
+Windows: Derlenmiş Kurulum.exe dosyasını çalıştırın. Başlat menüsü ve isteğe bağlı
+masaüstü kısayolu oluşur. Harici Python veya VLC kurulumu gerekmez.
+
+Önceki şifreli .zgv kasa, cihaz ayarları ve kayıtlar aynı kullanıcı veri
+klasörlerinde tutulur. Kaldırma işlemi kullanıcı veri klasörünü silmez.
+Windows'ta Ayarlar > Uygulamalar > Zegan Vision > Kaldır.
+Mac'te uygulamayı kapatıp Finder > Uygulamalar > Çöp Sepeti'ne taşıyın.
+
+İlk pilot dağıtım Apple Developer ID notarizasyonu ve Windows üretim kod
+imzası içermez. Sistem uygulamaya özel güvenlik onayı isteyebilir.

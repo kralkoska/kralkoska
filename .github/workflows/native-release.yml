@@ -1,0 +1,60 @@
+name: Zegan Vision - Native release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'build/**'
+      - 'samples/**'
+      - 'tests/**'
+      - 'requirements*.txt'
+      - '.github/workflows/native-release.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+            artifact: ZeganVision-macOS-arm64
+          - os: macos-15-intel
+            arch: x86_64
+            artifact: ZeganVision-macOS-Intel
+          - os: windows-2025
+            arch: x86_64
+            artifact: ZeganVision-Windows-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: app
+      - name: Native package and offline video decode test
+        run: python build/build.py --arch ${{ matrix.arch }}
+      - name: Verified deliverable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Failed self-test diagnostics only
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}-diagnostics
+          path: release/*_test.json
+          if-no-files-found: ignore

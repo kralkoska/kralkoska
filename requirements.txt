@@ -1,0 +1,4 @@
+cryptography>=44,<51
+python-vlc==3.0.21203
+psutil>=5.9,<8
+Pillow>=10.4,<14
